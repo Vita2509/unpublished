@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Скопировать текст</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 60px auto;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 160px;
+            padding: 15px;
+            box-sizing: border-box;
+            resize: vertical;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            line-height: 1.5;
+            font-family: Arial, sans-serif;
+            background: white;
+        }
+
+        button {
+            margin-top: 12px;
+            padding: 11px 22px;
+            border: none;
+            border-radius: 6px;
+            background: #333;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #555;
+        }
+
+        #status {
+            margin-left: 10px;
+            font-size: 14px;
+            color: #39834a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <textarea id="text" readonly>vpn://AAALpHjalVZbU-owEH73VzCd83YEactNZ3wQEAFv2HL0ONZhQhugUNLapgg6_veT3dRKtZwZgIfdfLub3c23Ie8HBfFRbJ9x4jIaRspJ4QnX4POeSmhFXqcCzi4i0HYjMvZoy_cXLoUQis-Uw592XRUwNRfSANJyIR0gPReqAFTJhShxaDgIfU5t7vrskm4wsZuHhdE06ZW5rNaG_Y06DzfD_tAIjPm8Nb23a83b8szjF_dt-zQvbA9LyEW0nYi-E6nsRKq7kL4NSC0XWpI1gNVyPuoy7H8ueklpQDx3RYfukvoxxzhFtZpne03WXcKcaEYW9Ixzugw4nrpaLWq5wQ1h7S-HIXE9ybEdBDHoXJzW2YTTENKQMctFtZEflS7oJmtcFsbabuOt2vRiPc_MlBTNJaKp_QfT_4NVdmMeifhIjN_EhdlS3q1vw2QpJ5ZolqUcWmJ8UFOloqGiSUVHRZdKBZWKVH6OgQy5xxxgoL6NfjWpCKKhWi0nustkblL_TiZpK9iEaB59pDfwB02yhNluwjeKJH7IkQTfJkWSFLLiC97OSvAAATNprmyoqWU0PaNVtjXief4rdUZuAGk-WUq5hN8jud_JCQjPQrI9lzLec9D5oR-3qq3Zg7d8WQ69h2mkra56t4N4eqXW9PuWs3bs9fHSqJ7_vZbtl95il6SiUqOklpJ-JlgQuqvRIjnfi8ffG2O6dh5n8xfmvbWP-_1---JPvd7qXAWDwNWNTt8dm81V0MtsEMTjNMb-SSKP0fepx8QRTIhNny2LnTlOSKOocFpIMz_SNQG0b0yx-Gtg9K7PjMeRUA8Lv8zz1u1NO9GF0UAURjgV1BW2exVmsb4tfGogCIri_iiTtZCrIJsqrEIuppZKeipVPqUu2oEAZrgCVjoIYFQB4eewCWSvUbNYlsCYsqRvAiXkhb0FdWExMxDgkIyDxb7PIRQNU2ixvBlE16LcKTN_UASD08pcTZ-r4vc0oDSEgx7EY8-1Zd29ht7sbjpdandWHabfrRqqZx5v5h2bsre62p1eae32lDurc_8UT5mKbELqSO-jP1yNGm-XLwN7oo31O9V8eGm_xvbdpnXvN5v35-2uGttqRIcN8D6TY9gbQFrpCB4WcP4sds6cwHcZdk0t1WsCVsv1k4qqHjdgb1GkG3ExAGnH4JCrRR16hdye-RG_IcmNshUDwSWP5VzqdXlBBmlAMU00GGFIeWFjULTxQ7iCMAdQo0U6eXsVD7EiGq5omJnevdqvfOT9OUGG-MCCFHMNBNV92_dGK6jXx-eFXsp94EXxmFE-IvImkH_WeBXk_lvzkLAIth_hFmAeO4GSMfzI-n09YsGaLBl9c0lRvFm1L7cPlJ6lo-LQCYk93trpl9pFdugGPCnQoPZsQVKQRfLJUMLv1rJ8LSAV0-WJHy4J32qXmgCf9MIOfrFLOfg4-Af3zhon</textarea>
+
+        <button onclick="copyText()">Скопировать</button>
+        <span id="status"></span>
+
+    </div>
+
+    <script>
+        function copyText() {
+            const text = document.getElementById("text").value;
+            const status = document.getElementById("status");
+
+            navigator.clipboard.writeText(text)
+                .then(() => {
+                    status.textContent = "Скопировано!";
+                    setTimeout(() => {
+                        status.textContent = "";
+                    }, 2000);
+                })
+                .catch(() => {
+                    const field = document.getElementById("text");
+                    field.select();
+                    document.execCommand("copy");
+                    status.textContent = "Скопировано!";
+                });
+        }
+    </script>
+
+</body>
+</html>
